@@ -4,7 +4,7 @@
 
 using namespace std;
 
-  bool error = false;
+bool error = false;
 
 
 // считаем примерное количество строк которое нам нужно для выдачи приоритетов
@@ -100,6 +100,11 @@ int sorter(int priority, string input, string example[][2])
                     example[j][0]='+';
                     example[j][1] = '1' + priority;
                 }else{
+                    if(input[i+1]== '('){
+                        example[j][0] = '+';
+                        example[j][1] = '1' + priority;
+                         
+                    }
                     if(input[i+1] == '+'){
                         example[j][0] = '+';
                         example[j][1] = '1' + priority;
@@ -132,11 +137,9 @@ int sorter(int priority, string input, string example[][2])
             }
           
             //cout << example[j][0] << " " << example[j][1] << endl;// отладочный вывод
-            if(isdigit(input[i+1])){
-                  if(input[i+1]!= '\0'){
-                    j++;
-                }
-                
+        
+            if(isdigit(input[i+1]) || input[i+1] == '('){
+                j++;
             }
              if(incorrectPriority == true){
                 if(isdigit(input[i+1]))
@@ -185,7 +188,7 @@ int highInput(string example[][2], int countInput){
         for(int a = 0; a< countInput; a++){
 
             
-            if(example[a][1]=="number" || example[a][1]== "0"){
+            if(example[a][1]=="number" || example[a][1]== "0" || example[a][1].empty()){
                 //cout<<endl<<"Это число!";
                 continue;
             }else{
@@ -318,10 +321,10 @@ int main()
     // передидыавю все в другой массив и сразу задаю приоритеты, также присутствует проверка на валидность
     sorter(priority, input, example);
 
+
     if(error==true){
         return 1;
     }
-
 
 
 
@@ -331,6 +334,7 @@ int main()
     int highPriority;
 
     while(endCalculation(example, countInput)>1){
+     
         highPriority = highInput(example, countInput);
         prevNum = previousNumber(example, highPriority);
         nextNum = nextNumber(example, countInput, highPriority);
