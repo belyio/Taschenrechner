@@ -126,12 +126,47 @@ int sorter(int priority, string input, string example[][2])
 }
 
 
+//функция для получения адреса с ячейкой высшего приоритета
+int highInput(string example[][2], int countInput){
+    int highPriority;
+    highPriority=-1;
+
+    
+        for(int a = 0; a< countInput; a++){
+
+            
+            if(example[a][1]=="number"){
+                //cout<<endl<<"Это число!";
+                
+            }else{
+               
+                if(highPriority!=-1){
+                    if(example[a][1] != "" && example[highPriority][1] != ""){
+                        if(stoi(example[a][1]) > stoi(example[highPriority][1])){
+                            highPriority = a;
+                        }
+                    }
+                    
+                }else{
+                    highPriority=a;
+                }
+
+            }
+        }
+    return highPriority;
+
+}
+
+
+
 int main()
 {
 
 
     int priority; // приоритет операции
+    int countInput;
     priority = 0;
+
 
     // Ввод числовой строки
     string input;
@@ -139,11 +174,20 @@ int main()
     cout << "Добро пожаловать, введите ваш пример. \nПросьба не использовать пробел!!!"<< endl << endl;
     cin >> input;
 
-    
-    string example[lineCounter(input)+1][2]; // дополнительное место для вычислений, чтобы не париться с вычислениями просто умножим на 2
 
+    countInput = lineCounter(input);
+    
+    string example[countInput+1][2]; 
+
+
+
+    // передидыавю все в другой массив и сразу задаю приоритеты, также присутствует проверка на валидность
     sorter(priority, input, example);
 
+
+
+
+/*
     int i = 0;
     while(true){
         if(example[i][0] == ""){
@@ -152,10 +196,18 @@ int main()
         cout << example[i][0] << " " << example[i][1] << endl;
         i++;
 
-        if(i>lineCounter(input)+1){
-            break;
-        }
-    }
+    }*/
+
+    int highPriority = highInput(example, countInput);
+    
+
+    
+   
+    cout<<endl<<highPriority<<endl;
+    
+
+
+
     cout<<endl<<endl << "завершено" << endl;
 
 
