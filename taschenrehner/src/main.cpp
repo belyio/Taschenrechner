@@ -13,8 +13,7 @@ int lineCounter(string input){
         
         if(input[count] != '\0'){
             count++;
-        } 
-        if(input[count] == '\0'){
+        }else{
             break;
         }
         
@@ -50,7 +49,8 @@ int sorter(int priority, string input, string example[][2])
                 j++;
                 example[j][0] = '*';
                 example[j][1] = '2' + priority;
-                cout << example[j][0] << " " << example[j][1] << endl;
+                //cout << example[j][0] << " " << example[j][1] << endl;// отладочный вывод
+                j++;
             }
             if(isdigit(input[i+1])){
                 priority += 2;
@@ -65,13 +65,14 @@ int sorter(int priority, string input, string example[][2])
                 cout << endl << "Ошибка ввода!!! Введен оператор перед скобкой!   " << input[i-2]<< input[i-1]<<input[i]<<endl;
                 return 1;
             }
+            priority-= 2;
             if(isdigit(input[i+1])){
                 j++;
                 example[j][0] = '*';
                 example[j][1] = '2' + priority;
-                cout<< example[j][0] <<" " <<example[j][1]<<endl;// отладочный вывод
+                j++;
+                //cout<< example[j][0] <<" " <<example[j][1]<<endl;// отладочный вывод
             }
-            priority-= 2;
             i++;
         }
         // если встречаем знак операции, то записываем его в массив example и увеличиваем счетчик j
@@ -85,7 +86,7 @@ int sorter(int priority, string input, string example[][2])
                 example[j][1] = '2' + priority;
 
             }
-            cout << example[j][0] << " " << example[j][1] << endl;// отладочный вывод
+            //cout << example[j][0] << " " << example[j][1] << endl;// отладочный вывод
             if(isdigit(input[i+1])){
                 j++;
             }
@@ -101,9 +102,9 @@ int sorter(int priority, string input, string example[][2])
         }
         // если встречаем цифру, то записываем ее в массив example и увеличиваем счетчик j
         if(isdigit(input[i])){
-            example[j][0] = input[i];
+            example[j][0] += input[i];
             example[j][1] = "number";
-            cout << example[j][0] << " " << example[j][1] << endl;
+            //cout << example[j][0] << " " << example[j][1] << endl;//отладочный вывод
             i++;
         }
         if(input[i] == '\0'){
@@ -139,12 +140,11 @@ int main()
     cin >> input;
 
     
-    string example[lineCounter(input)][2]; // дополнительное место для вычислений, чтобы не париться с вычислениями просто умножим на 2
+    string example[lineCounter(input)+1][2]; // дополнительное место для вычислений, чтобы не париться с вычислениями просто умножим на 2
 
     sorter(priority, input, example);
 
-    /*
-    i=0;
+    int i = 0;
     while(true){
         if(example[i][0] == ""){
             break;
@@ -152,10 +152,10 @@ int main()
         cout << example[i][0] << " " << example[i][1] << endl;
         i++;
 
-        if(i>lineCounter(input)*2){
+        if(i>lineCounter(input)+1){
             break;
         }
-    }*/
+    }
     cout<<endl<<endl << "завершено" << endl;
 
 
